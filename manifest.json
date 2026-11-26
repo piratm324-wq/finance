@@ -1,16 +1,14 @@
+
 {
-  "name": "Finance",
-  "short_name": "Finance",
-  "start_url": "./index.html",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "background_color": "#17100e",
-  "theme_color": "#17100e",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "name": "Finance",
+  "orientation": "any",
+  "scope": "/finance/",
+  "short_name": "Finance",
+  "start_url": "/finance/",
+  "theme_color": "#ffffff",
+  "id": "/finance/",
+  "description": "Personal Finance Manager"
 }

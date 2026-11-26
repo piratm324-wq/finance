@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17100e">
+
+<title>Finance</title>
+
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+        url("background.jpg") center/cover fixed;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 15px;
+    padding-bottom: 90px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(25,25,25,.85);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.balance { text-align: center; }
+.balance small { color: #aaa; }
+.balance h1 { font-size: 36px; margin: 12px 0; }
+
+.green { color: #4ade80; }
+.red { color: #ff6565; }
+
+input, select, button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+input, select {
+    background: #292929;
+    color: white;
+}
+
+button {
+    background: #b78a54;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active { opacity: .7; }
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tabs button {
+    margin: 0;
+    background: #292929;
+}
+
+.tabs button.active { background: #b78a54; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.operation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #444;
+}
+
+.operation button {
+    width: auto;
+    padding: 7px 12px;
+    margin: 0;
+    background: #702d2d;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(15,15,15,.97);
+    padding: 10px 0;
+    border-top: 1px solid #444;
+}
+
+footer button {
+    width: auto;
+    margin: 0;
+    padding: 10px 8px;
+    background: transparent;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>FINANCE</header>
+
+<div class="container">
+
+<div class="tabs">
+    <button class="active" onclick="showPage('home',this)">Главная</button>
+    <button onclick="showPage('history',this)">История</button>
+    <button onclick="showPage('stats',this)">Статистика</button>
+    <button onclick="showPage('settings',this)">Настройки</button>
+</div>
+
+<section id="home" class="page active">
+
+<div class="card balance">
+    <small>ТЕКУЩИЙ БАЛАНС</small>
+    <h1 id="balance">0 ₽</h1>
+    <div class="stat-line">
+        <span>Доходы</span>
+        <span class="green" id="income">+0 ₽</span>
+    </div>
+    <div class="stat-line">
+        <span>Расходы</span>
+        <span class="red" id="expense">-0 ₽</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Новая операция</h3>
+
+    <select id="type">
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+    </select>
+
+    <input id="amount" type="number" placeholder="Сумма в рублях">
+    <input id="description" type="text" placeholder="Описание">
+
+    <button onclick="addOperation()">Добавить операцию</button>
+</div>
+
+</section>
+
+<section id="history" class="page">
+    <div class="card">
+        <h3>История операций</h3>
+        <div id="operations">Пока операций нет</div>
+    </div>
+</section>
+
+<section id="stats" class="page">
+    <div class="card">
+        <h3>Статистика</h3>
+        <div class="stat-line">
+            <span>Всего доходов</span>
+            <span id="statIncome" class="green">0 ₽</span>
+        </div>
+        <div class="stat-line">
+            <span>Всего расходов</span>
+            <span id="statExpense" class="red">0 ₽</span>
+        </div>
+        <div class="stat-line">
+            <span>Количество операций</span>
+            <span id="count">0</span>
+        </div>
+    </div>
+</section>
+
+<section id="settings" class="page">
+    <div class="card">
+        <h3>Настройки</h3>
+
+        <h4>Оформление</h4>
+
+        <input
+            type="file"
+            id="backgroundInput"
+            accept="image/*"
+            hidden
+            onchange="changeBackground(event)"
+        >
+
+        <button onclick="document.getElementById('backgroundInput').click()">
+            Изменить фон
+        </button>
+
+        <button onclick="resetBackground()" style="background:#555">
+            Вернуть стандартный фон
+        </button>
+
+        <button onclick="exportData()">Экспорт данных</button>
+
+        <button onclick="clearData()" style="background:#702d2d">
+            Удалить все данные
+        </button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <button onclick="showPage('home')">Главная</button>
+    <button onclick="showPage('history')">История</button>
+    <button onclick="showPage('stats')">Статистика</button>
+    <button onclick="showPage('settings')">Настройки</button>
+</footer>
+
+<script>
+let data = JSON.parse(localStorage.getItem("financeData") || "[]");
+
+function save() {
+    localStorage.setItem("financeData", JSON.stringify(data));
+    update();
+}
+
+// ИЗМЕНЕНИЕ ФОНА
+
+function applyBackground(image) {
+    document.body.style.backgroundImage =
+        `linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)), url("${image}")`;
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundAttachment = "fixed";
+}
+
+function changeBackground(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Выберите изображение");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        try {
+            localStorage.setItem("financeBackground", reader.result);
+            applyBackground(reader.result);
+            alert("Фон успешно изменён!");
+        } catch (error) {
+            alert("Изображение слишком большое. Выберите фотографию меньшего размера.");
+        }
+    };
+
+    reader.readAsDataURL(file);
+    event.target.value = "";
+}
+
+function resetBackground() {
+    localStorage.removeItem("financeBackground");
+    document.body.style.backgroundImage =
+        'linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)), url("background.jpg")';
+    alert("Стандартный фон восстановлен");
+}
+
+const savedBackground = localStorage.getItem("financeBackground");
+if (savedBackground) {
+    applyBackground(savedBackground);
+}
+
+// ФИНАНСЫ
+
+function addOperation() {
+    const type = document.getElementById("type").value;
+    const amount = Number(document.getElementById("amount").value);
+    const description = document.getElementById("description").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Введите правильную сумму");
+        return;
+    }
+
+    data.unshift({
+        id: Date.now(),
+        type,
+        amount,
+        description: description || (type === "income" ? "Доход" : "Расход"),
+        date: new Date().toLocaleDateString("ru-RU")
+    });
+
+    document.getElementById("amount").value = "";
+    document.getElementById("description").value = "";
+
+    save();
+    alert("Операция добавлена");
+}
+
+function update() {
+    let income = 0;
+    let expense = 0;
+
+    data.forEach(item => {
+        if (item.type === "income") income += item.amount;
+        else expense += item.amount;
+    });
+
+    document.getElementById("balance").textContent =
+        (income - expense).toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("income").textContent =
+        "+" + income.toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("expense").textContent =
+        "-" + expense.toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("statIncome").textContent =
+        income.toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("statExpense").textContent =
+        expense.toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("count").textContent = data.length;
+
+    const list = document.getElementById("operations");
+
+    if (data.length === 0) {
+        list.textContent = "Пока операций нет";
+    } else {
+        list.innerHTML = "";
+
+        data.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "operation";
+
+            const info = document.createElement("div");
+            const name = document.createElement("strong");
+            name.textContent = item.description;
+
+            const date = document.createElement("small");
+            date.textContent = item.date;
+            date.style.display = "block";
+            date.style.color = "#aaa";
+
+            info.append(name, date);
+
+            const right = document.createElement("div");
+            const value = document.createElement("span");
+            value.className = item.type === "income" ? "green" : "red";
+            value.textContent =
+                (item.type === "income" ? "+" : "-") +
+                item.amount.toLocaleString("ru-RU") + " ₽";
+
+            const del = document.createElement("button");
+            del.textContent = "×";
+            del.onclick = () => deleteOperation(item.id);
+
+            right.append(value, del);
+            div.append(info, right);
+            list.append(div);
+        });
+    }
+}
+
+function deleteOperation(id) {
+    if (!confirm("Удалить эту операцию?")) return;
+    data = data.filter(item => item.id !== id);
+    save();
+}
+
+function showPage(id, button) {
+    document.querySelectorAll(".page").forEach(page =>
+        page.classList.remove("active")
+    );
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".tabs button").forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    if (button) button.classList.add("active");
+    else {
+        document.querySelectorAll(".tabs button").forEach(btn => {
+            if (btn.textContent.toLowerCase() === id) {
+                btn.classList.add("active");
+            }
+        });
+    }
+}
+
+function exportData() {
+    const blob = new Blob(
+        [JSON.stringify(data, null, 2)],
+        {type: "application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "finance-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function clearData() {
+    if (!confirm("Удалить все операции без возможности восстановления?")) return;
+    data = [];
+    save();
+}
+
+update();
+</script>
+
+</body>
+</html>

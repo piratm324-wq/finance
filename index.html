@@ -5,12 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17100e">
-
 <title>Finance</title>
 
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="manifest" href="/finance/manifest.json">
+<link rel="manifest" href="manifest.json">
 
 <style>
 * { box-sizing: border-box; }
@@ -40,7 +39,7 @@ header {
 }
 
 .card {
-    background: rgba(25,25,25,.85);
+    background: rgba(25,25,25,.88);
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 18px;
     padding: 20px;
@@ -53,6 +52,7 @@ header {
 
 .green { color: #4ade80; }
 .red { color: #ff6565; }
+.muted { color: #aaa; }
 
 input, select, button {
     width: 100%;
@@ -86,6 +86,8 @@ button:active { opacity: .7; }
 .tabs button {
     margin: 0;
     background: #292929;
+    padding: 12px 5px;
+    font-size: 13px;
 }
 
 .tabs button.active { background: #b78a54; }
@@ -97,6 +99,7 @@ button:active { opacity: .7; }
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding: 13px 0;
     border-bottom: 1px solid #444;
 }
@@ -111,7 +114,74 @@ button:active { opacity: .7; }
 .stat-line {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     margin: 12px 0;
+}
+
+.currency-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #444;
+    gap: 10px;
+}
+
+.goal {
+    background: rgba(45,45,45,.8);
+    border: 1px solid #555;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+}
+
+.goal h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.progress-bg {
+    height: 12px;
+    background: #444;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4ade80;
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.goal-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.goal-actions input {
+    min-width: 0;
+    flex: 1;
+}
+
+.goal-actions button {
+    width: auto;
+    white-space: nowrap;
+    padding: 14px;
+}
+
+.delete-goal {
+    background: #702d2d;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.empty {
+    color: #aaa;
+    text-align: center;
+    padding: 15px 0;
 }
 
 footer {
@@ -152,16 +222,8 @@ footer button {
 <section id="home" class="page active">
 
 <div class="card balance">
-    <small>ТЕКУЩИЙ БАЛАНС</small>
-    <h1 id="balance">0 ₽</h1>
-    <div class="stat-line">
-        <span>Доходы</span>
-        <span class="green" id="income">+0 ₽</span>
-    </div>
-    <div class="stat-line">
-        <span>Расходы</span>
-        <span class="red" id="expense">-0 ₽</span>
-    </div>
+    <small>МОИ ДЕНЬГИ</small>
+    <div id="balanceList"></div>
 </div>
 
 <div class="card">
@@ -172,10 +234,38 @@ footer button {
         <option value="expense">Расход</option>
     </select>
 
-    <input id="amount" type="number" placeholder="Сумма в рублях">
+    <input id="amount" type="number" min="0" step="0.01"
+           placeholder="Сумма">
+
+    <select id="operationCurrency">
+        <option value="RUB">Российский рубль (₽)</option>
+        <option value="USD">Доллар США ($)</option>
+        <option value="TJS">Таджикский сомони (ЅМ)</option>
+    </select>
+
     <input id="description" type="text" placeholder="Описание">
 
     <button onclick="addOperation()">Добавить операцию</button>
+</div>
+
+<div class="card">
+    <h3>Мои финансовые цели</h3>
+    <p class="muted">Копи деньги на то, что действительно хочешь.</p>
+
+    <input id="goalName" type="text" placeholder="Название цели">
+
+    <input id="goalTarget" type="number" min="0.01" step="0.01"
+           placeholder="Сколько нужно накопить">
+
+    <select id="goalCurrency">
+        <option value="RUB">Российский рубль (₽)</option>
+        <option value="USD">Доллар США ($)</option>
+        <option value="TJS">Таджикский сомони (ЅМ)</option>
+    </select>
+
+    <button onclick="addGoal()">+ Добавить цель</button>
+
+    <div id="goalsList"></div>
 </div>
 
 </section>
@@ -189,15 +279,8 @@ footer button {
 
 <section id="stats" class="page">
     <div class="card">
-        <h3>Статистика</h3>
-        <div class="stat-line">
-            <span>Всего доходов</span>
-            <span id="statIncome" class="green">0 ₽</span>
-        </div>
-        <div class="stat-line">
-            <span>Всего расходов</span>
-            <span id="statExpense" class="red">0 ₽</span>
-        </div>
+        <h3>Статистика по валютам</h3>
+        <div id="statistics"></div>
         <div class="stat-line">
             <span>Количество операций</span>
             <span id="count">0</span>
@@ -211,13 +294,9 @@ footer button {
 
         <h4>Оформление</h4>
 
-        <input
-            type="file"
-            id="backgroundInput"
-            accept="image/*"
-            hidden
-            onchange="changeBackground(event)"
-        >
+        <input type="file" id="backgroundInput"
+               accept="image/*" hidden
+               onchange="changeBackground(event)">
 
         <button onclick="document.getElementById('backgroundInput').click()">
             Изменить фон
@@ -227,6 +306,7 @@ footer button {
             Вернуть стандартный фон
         </button>
 
+        <h4>Данные</h4>
         <button onclick="exportData()">Экспорт данных</button>
 
         <button onclick="clearData()" style="background:#702d2d">
@@ -245,14 +325,38 @@ footer button {
 </footer>
 
 <script>
+const CURRENCIES = {
+    RUB: { name: "Российский рубль", symbol: "₽" },
+    USD: { name: "Доллар США", symbol: "$" },
+    TJS: { name: "Таджикский сомони", symbol: "ЅМ" }
+};
+
 let data = JSON.parse(localStorage.getItem("financeData") || "[]");
+let goals = JSON.parse(localStorage.getItem("financeGoals") || "[]");
+
+// Старые операции автоматически считаются рублёвыми.
+data.forEach(item => {
+    if (!item.currency || !CURRENCIES[item.currency]) {
+        item.currency = "RUB";
+    }
+});
+
+function money(amount, currency) {
+    const symbol = CURRENCIES[currency]?.symbol || "₽";
+
+    return Number(amount).toLocaleString("ru-RU", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    }) + " " + symbol;
+}
 
 function save() {
     localStorage.setItem("financeData", JSON.stringify(data));
+    localStorage.setItem("financeGoals", JSON.stringify(goals));
     update();
 }
 
-// ИЗМЕНЕНИЕ ФОНА
+// ФОН
 
 function applyBackground(image) {
     document.body.style.backgroundImage =
@@ -295,16 +399,15 @@ function resetBackground() {
 }
 
 const savedBackground = localStorage.getItem("financeBackground");
-if (savedBackground) {
-    applyBackground(savedBackground);
-}
+if (savedBackground) applyBackground(savedBackground);
 
-// ФИНАНСЫ
+// ОПЕРАЦИИ
 
 function addOperation() {
     const type = document.getElementById("type").value;
     const amount = Number(document.getElementById("amount").value);
     const description = document.getElementById("description").value.trim();
+    const currency = document.getElementById("operationCurrency").value;
 
     if (!Number.isFinite(amount) || amount <= 0) {
         alert("Введите правильную сумму");
@@ -315,6 +418,7 @@ function addOperation() {
         id: Date.now(),
         type,
         amount,
+        currency,
         description: description || (type === "income" ? "Доход" : "Расход"),
         date: new Date().toLocaleDateString("ru-RU")
     });
@@ -326,29 +430,222 @@ function addOperation() {
     alert("Операция добавлена");
 }
 
-function update() {
-    let income = 0;
-    let expense = 0;
+function deleteOperation(id) {
+    if (!confirm("Удалить эту операцию?")) return;
+    data = data.filter(item => item.id !== id);
+    save();
+}
 
-    data.forEach(item => {
-        if (item.type === "income") income += item.amount;
-        else expense += item.amount;
+// ЦЕЛИ
+
+function addGoal() {
+    const name = document.getElementById("goalName").value.trim();
+    const target = Number(document.getElementById("goalTarget").value);
+    const currency = document.getElementById("goalCurrency").value;
+
+    if (!name) {
+        alert("Введите название цели");
+        return;
+    }
+
+    if (!Number.isFinite(target) || target <= 0) {
+        alert("Введите правильную сумму цели");
+        return;
+    }
+
+    goals.unshift({
+        id: Date.now(),
+        name,
+        target,
+        saved: 0,
+        currency
     });
 
-    document.getElementById("balance").textContent =
-        (income - expense).toLocaleString("ru-RU") + " ₽";
+    document.getElementById("goalName").value = "";
+    document.getElementById("goalTarget").value = "";
 
-    document.getElementById("income").textContent =
-        "+" + income.toLocaleString("ru-RU") + " ₽";
+    save();
+    alert("Цель добавлена!");
+}
 
-    document.getElementById("expense").textContent =
-        "-" + expense.toLocaleString("ru-RU") + " ₽";
+function depositGoal(id) {
+    const goal = goals.find(item => item.id === id);
+    if (!goal) return;
 
-    document.getElementById("statIncome").textContent =
-        income.toLocaleString("ru-RU") + " ₽";
+    const input = document.getElementById("deposit-" + id);
+    const amount = Number(input.value);
 
-    document.getElementById("statExpense").textContent =
-        expense.toLocaleString("ru-RU") + " ₽";
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Введите правильную сумму");
+        return;
+    }
+
+    goal.saved += amount;
+    input.value = "";
+
+    save();
+    alert("Деньги добавлены в копилку!");
+}
+
+function deleteGoal(id) {
+    if (!confirm("Удалить эту цель?")) return;
+    goals = goals.filter(item => item.id !== id);
+    save();
+}
+
+function renderGoals() {
+    const list = document.getElementById("goalsList");
+    list.innerHTML = "";
+
+    if (goals.length === 0) {
+        list.innerHTML = '<div class="empty">Пока целей нет. Создай свою первую цель!</div>';
+        return;
+    }
+
+    goals.forEach(goal => {
+        const card = document.createElement("div");
+        card.className = "goal";
+
+        const title = document.createElement("h4");
+        title.textContent = goal.name;
+
+        const saved = Number(goal.saved) || 0;
+        const target = Number(goal.target) || 0;
+        const percent = target > 0
+            ? Math.min(100, saved / target * 100)
+            : 0;
+
+        const info = document.createElement("div");
+        info.className = "stat-line";
+        info.innerHTML = "<span>Накоплено</span>";
+
+        const value = document.createElement("strong");
+        value.textContent = money(saved, goal.currency);
+        info.appendChild(value);
+
+        const bar = document.createElement("div");
+        bar.className = "progress-bg";
+
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = percent + "%";
+        bar.appendChild(fill);
+
+        const details = document.createElement("div");
+        details.className = "stat-line";
+
+        const percentText = document.createElement("span");
+        percentText.textContent = Math.round(percent) + "%";
+
+        const targetText = document.createElement("span");
+        targetText.textContent = "Цель: " + money(target, goal.currency);
+
+        details.append(percentText, targetText);
+
+        const remaining = document.createElement("p");
+        remaining.className = "muted";
+        remaining.textContent = saved >= target
+            ? "Цель достигнута!"
+            : "Осталось: " + money(target - saved, goal.currency);
+
+        const actions = document.createElement("div");
+        actions.className = "goal-actions";
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0.01";
+        input.step = "0.01";
+        input.placeholder = "Сколько добавить";
+        input.id = "deposit-" + goal.id;
+
+        const button = document.createElement("button");
+        button.textContent = "В копилку";
+        button.onclick = () => depositGoal(goal.id);
+
+        actions.append(input, button);
+
+        const del = document.createElement("button");
+        del.className = "delete-goal";
+        del.textContent = "Удалить цель";
+        del.onclick = () => deleteGoal(goal.id);
+
+        card.append(title, info, bar, details, remaining, actions, del);
+        list.appendChild(card);
+    });
+}
+
+// ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+
+function update() {
+    const totals = {};
+
+    Object.keys(CURRENCIES).forEach(currency => {
+        totals[currency] = { income: 0, expense: 0 };
+    });
+
+    data.forEach(item => {
+        const currency = CURRENCIES[item.currency] ? item.currency : "RUB";
+
+        if (!totals[currency]) {
+            totals[currency] = { income: 0, expense: 0 };
+        }
+
+        if (item.type === "income") {
+            totals[currency].income += Number(item.amount) || 0;
+        } else {
+            totals[currency].expense += Number(item.amount) || 0;
+        }
+    });
+
+    const balanceList = document.getElementById("balanceList");
+    balanceList.innerHTML = "";
+
+    Object.keys(CURRENCIES).forEach(currency => {
+        const total = totals[currency];
+
+        const row = document.createElement("div");
+        row.className = "currency-row";
+
+        const name = document.createElement("span");
+        name.textContent = CURRENCIES[currency].name;
+
+        const balance = document.createElement("strong");
+        const amount = total.income - total.expense;
+        balance.textContent = money(amount, currency);
+        balance.className = amount >= 0 ? "green" : "red";
+
+        row.append(name, balance);
+        balanceList.appendChild(row);
+    });
+
+    const statistics = document.getElementById("statistics");
+    statistics.innerHTML = "";
+
+    Object.keys(CURRENCIES).forEach(currency => {
+        const total = totals[currency];
+
+        const section = document.createElement("div");
+        section.style.marginBottom = "18px";
+
+        const heading = document.createElement("h4");
+        heading.textContent = CURRENCIES[currency].name;
+
+        const income = document.createElement("div");
+        income.className = "stat-line green";
+        income.textContent = "Доходы: " + money(total.income, currency);
+
+        const expense = document.createElement("div");
+        expense.className = "stat-line red";
+        expense.textContent = "Расходы: " + money(total.expense, currency);
+
+        const balance = document.createElement("div");
+        balance.className = "stat-line";
+        balance.textContent = "Баланс: " +
+            money(total.income - total.expense, currency);
+
+        section.append(heading, income, expense, balance);
+        statistics.appendChild(section);
+    });
 
     document.getElementById("count").textContent = data.length;
 
@@ -360,10 +657,13 @@ function update() {
         list.innerHTML = "";
 
         data.forEach(item => {
+            const currency = CURRENCIES[item.currency] ? item.currency : "RUB";
+
             const div = document.createElement("div");
             div.className = "operation";
 
             const info = document.createElement("div");
+
             const name = document.createElement("strong");
             name.textContent = item.description;
 
@@ -375,11 +675,12 @@ function update() {
             info.append(name, date);
 
             const right = document.createElement("div");
+
             const value = document.createElement("span");
             value.className = item.type === "income" ? "green" : "red";
             value.textContent =
                 (item.type === "income" ? "+" : "-") +
-                item.amount.toLocaleString("ru-RU") + " ₽";
+                money(item.amount, currency);
 
             const del = document.createElement("button");
             del.textContent = "×";
@@ -390,13 +691,11 @@ function update() {
             list.append(div);
         });
     }
+
+    renderGoals();
 }
 
-function deleteOperation(id) {
-    if (!confirm("Удалить эту операцию?")) return;
-    data = data.filter(item => item.id !== id);
-    save();
-}
+// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
 
 function showPage(id, button) {
     document.querySelectorAll(".page").forEach(page =>
@@ -409,19 +708,34 @@ function showPage(id, button) {
         btn.classList.remove("active")
     );
 
-    if (button) button.classList.add("active");
-    else {
+    if (button) {
+        button.classList.add("active");
+    } else {
         document.querySelectorAll(".tabs button").forEach(btn => {
-            if (btn.textContent.toLowerCase() === id) {
+            const pageName = {
+                home: "Главная",
+                history: "История",
+                stats: "Статистика",
+                settings: "Настройки"
+            };
+
+            if (btn.textContent.trim() === pageName[id]) {
                 btn.classList.add("active");
             }
         });
     }
 }
 
+// ЭКСПОРТ
+
 function exportData() {
+    const backup = {
+        operations: data,
+        goals: goals
+    };
+
     const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
+        [JSON.stringify(backup, null, 2)],
         {type: "application/json"}
     );
 
@@ -430,12 +744,17 @@ function exportData() {
     a.href = url;
     a.download = "finance-backup.json";
     a.click();
-    URL.revokeObjectURL(url);
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// УДАЛЕНИЕ
+
 function clearData() {
-    if (!confirm("Удалить все операции без возможности восстановления?")) return;
+    if (!confirm("Удалить все операции и цели без возможности восстановления?")) return;
+
     data = [];
+    goals = [];
     save();
 }
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,43 +10,230 @@
 <link rel="manifest" href="manifest.json">
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:white;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("background.jpg") center/cover fixed;min-height:100vh}
-header{padding:22px;text-align:center;font-size:25px;font-weight:bold}
-.container{padding:15px;padding-bottom:90px;max-width:600px;margin:auto}
-.card{background:rgba(25,25,25,.88);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin-bottom:16px}
+:root{
+  --bg1:#17100e;
+  --bg2:#0f0a08;
+  --surface:rgba(25,25,25,.88);
+  --surface2:rgba(45,45,45,.8);
+  --border:rgba(255,255,255,.12);
+  --border2:rgba(255,255,255,.2);
+  --accent:#b78a54;
+  --accent2:#d4a56e;
+  --green:#4ade80;
+  --red:#ff6565;
+  --text:#fff;
+  --muted:#aaa;
+  --radius:18px;
+  --radius-sm:10px;
+  --trans:.22s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("background.jpg") center/cover fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  padding:22px;
+  text-align:center;
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+.container{
+  padding:15px;
+  padding-bottom:90px;
+  max-width:600px;
+  margin:auto;
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:16px;
+  backdrop-filter:blur(6px);
+}
 .balance{text-align:center}
-.balance small{color:#aaa}
+.balance small{color:var(--muted);letter-spacing:1px}
 .balance h1{font-size:36px;margin:12px 0}
-.green{color:#4ade80}
-.red{color:#ff6565}
-.muted{color:#aaa}
-input,select,button{width:100%;padding:14px;margin-top:10px;border-radius:10px;border:none;font-size:16px}
-input,select{background:#292929;color:white}
-button{background:#b78a54;color:white;font-weight:bold;cursor:pointer}
-button:active{opacity:.7}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.muted{color:var(--muted)}
+input,select,button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border-radius:var(--radius-sm);
+  border:none;
+  font-size:16px;
+  font-family:inherit;
+  transition:var(--trans);
+}
+input,select{background:#292929;color:white;outline:none;border:1px solid transparent}
+input:focus,select:focus{border-color:var(--accent);background:#2f2f2f}
+input.error,select.error{border-color:var(--red)}
+button{
+  background:linear-gradient(135deg,var(--accent),#a07845);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{filter:brightness(1.1)}
+button:active{opacity:.75;transform:scale(.98)}
+button.secondary{background:#555}
+button.danger{background:linear-gradient(135deg,#8b3535,#702d2d)}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
-.tabs button{margin:0;background:#292929;padding:12px 5px;font-size:13px}
-.tabs button.active{background:#b78a54}
+.tabs button{
+  margin:0;
+  background:#292929;
+  padding:12px 5px;
+  font-size:13px;
+  border:1px solid transparent;
+}
+.tabs button.active{
+  background:linear-gradient(135deg,var(--accent),#a07845);
+  border-color:var(--accent2);
+}
 .page{display:none}
 .page.active{display:block}
-.operation{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #444}
-.operation button{width:auto;padding:7px 12px;margin:0;background:#702d2d}
+.operation{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #444;
+}
+.operation:last-child{border-bottom:0}
+.operation-actions{display:flex;gap:6px;align-items:center}
+.operation-actions button{
+  width:auto;
+  padding:6px 10px;
+  margin:0;
+  font-size:13px;
+  background:#3a3a3a;
+}
+.operation-actions .del{background:#702d2d}
 .stat-line{display:flex;justify-content:space-between;gap:10px;margin:12px 0}
-.currency-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #444;gap:10px}
-.goal{background:rgba(45,45,45,.8);border:1px solid #555;border-radius:14px;padding:15px;margin-top:14px}
+.currency-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid #444;
+  gap:10px;
+}
+.currency-row:last-child{border-bottom:0}
+.goal{
+  background:var(--surface2);
+  border:1px solid #555;
+  border-radius:14px;
+  padding:15px;
+  margin-top:14px;
+}
 .goal h4{margin:0 0 8px;font-size:18px}
-.progress-bg{height:12px;background:#444;border-radius:20px;overflow:hidden;margin:13px 0}
-.progress-fill{height:100%;background:#4ade80;border-radius:20px;transition:width .3s}
+.progress-bg{
+  height:12px;
+  background:#444;
+  border-radius:20px;
+  overflow:hidden;
+  margin:13px 0;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--green),#22c55e);
+  border-radius:20px;
+  transition:width .3s;
+}
 .goal-actions{display:flex;gap:8px;align-items:center}
-.goal-actions input{min-width:0;flex:1}
+.goal-actions input{min-width:0;flex:1;margin-top:0}
 .goal-actions button{width:auto;white-space:nowrap;padding:14px}
 .delete-goal{background:#702d2d;margin-top:10px;padding:10px;font-size:13px}
-.empty{color:#aaa;text-align:center;padding:15px 0}
+.empty{color:var(--muted);text-align:center;padding:15px 0}
 .month-title{font-size:18px;margin:18px 0 10px}
 .month-summary{background:#292929;border-radius:12px;padding:13px;margin-top:12px}
-footer{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:rgba(15,15,15,.97);padding:10px 0;border-top:1px solid #444}
-footer button{width:auto;margin:0;padding:10px 8px;background:transparent;font-size:12px}
+footer{
+  position:fixed;
+  bottom:0;left:0;width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:rgba(15,15,15,.97);
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid #444;
+  backdrop-filter:blur(8px);
+  z-index:30;
+}
+footer button{
+  width:auto;
+  margin:0;
+  padding:10px 8px;
+  background:transparent;
+  font-size:12px;
+  border-radius:8px;
+}
+footer button.active{color:var(--accent2)}
+#toastBox{
+  position:fixed;
+  top:16px;left:50%;transform:translateX(-50%);
+  z-index:200;
+  display:flex;flex-direction:column;gap:9px;
+  width:calc(100% - 32px);
+  max-width:420px;
+  pointer-events:none;
+}
+.toast{
+  background:linear-gradient(135deg,#2f2f2f,#252525);
+  border:1px solid var(--border2);
+  border-left:4px solid var(--green);
+  border-radius:12px;
+  padding:13px 16px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--text);
+  box-shadow:0 8px 28px rgba(0,0,0,.5);
+  animation:toastIn .32s cubic-bezier(.2,.9,.3,1.2);
+  pointer-events:auto;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.error{border-left-color:var(--red)}
+.toast.warn{border-left-color:#e0c26a}
+.toast .t-ico{font-size:16px;flex-shrink:0}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-16px) scale(.96)}}
+#modalOverlay{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(5,3,2,.75);
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  animation:fadeIn .2s ease;
+}
+#modalOverlay.hidden{display:none}
+.modal{
+  background:linear-gradient(150deg,#2a2a2a,#1f1f1f);
+  border:1px solid var(--border2);
+  border-radius:18px;
+  padding:24px 22px;
+  max-width:380px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  animation:modalIn .28s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.modal h3{font-size:17px;margin:0 0 11px}
+.modal p{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions button{flex:1}
+.modal-actions button.cancel{background:#444}
+@media(min-width:700px){
+  footer{display:none}
+  .container{padding-bottom:20px}
+}
 </style>
 </head>
 
@@ -57,513 +243,675 @@ footer button{width:auto;margin:0;padding:10px 8px;background:transparent;font-s
 <div class="container">
 
 <div class="tabs">
-<button class="active" onclick="showPage('home',this)">Главная</button>
-<button onclick="showPage('history',this)">История</button>
-<button onclick="showPage('stats',this)">Статистика</button>
-<button onclick="showPage('settings',this)">Настройки</button>
+  <button class="active" data-page="home" onclick="App.go('home',this)">Главная</button>
+  <button data-page="history" onclick="App.go('history',this)">История</button>
+  <button data-page="stats" onclick="App.go('stats',this)">Статистика</button>
+  <button data-page="settings" onclick="App.go('settings',this)">Настройки</button>
 </div>
 
 <section id="home" class="page active">
-<div class="card balance">
-<small>МОИ ДЕНЬГИ</small>
-<div id="balanceList"></div>
-</div>
+  <div class="card balance">
+    <small>МОИ ДЕНЬГИ</small>
+    <div id="balanceList"></div>
+  </div>
 
-<div class="card">
-<h3>Новая операция</h3>
-<select id="type">
-<option value="income">Доход</option>
-<option value="expense">Расход</option>
-</select>
-<input id="amount" type="number" min="0" step="0.01" placeholder="Сумма">
-<select id="operationCurrency">
-<option value="RUB">Российский рубль (₽)</option>
-<option value="USD">Доллар США ($)</option>
-<option value="TJS">Таджикский сомони (ЅМ)</option>
-</select>
-<input id="description" type="text" placeholder="Описание">
-<button onclick="addOperation()">Добавить операцию</button>
-</div>
+  <div class="card">
+    <h3>Новая операция</h3>
+    <select id="type">
+      <option value="income">Доход</option>
+      <option value="expense">Расход</option>
+    </select>
+    <input id="amount" type="number" min="0" step="0.01" placeholder="Сумма">
+    <select id="operationCurrency">
+      <option value="RUB">Российский рубль (₽)</option>
+      <option value="USD">Доллар США ($)</option>
+      <option value="TJS">Таджикский сомони (ЅМ)</option>
+    </select>
+    <input id="description" type="text" placeholder="Описание">
+    <button onclick="Operations.add()">Добавить операцию</button>
+  </div>
 
-<div class="card">
-<h3>Мои финансовые цели</h3>
-<p class="muted">Копи деньги на то, что действительно хочешь.</p>
-<input id="goalName" type="text" placeholder="Название цели">
-<input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Сколько нужно накопить">
-<select id="goalCurrency">
-<option value="RUB">Российский рубль (₽)</option>
-<option value="USD">Доллар США ($)</option>
-<option value="TJS">Таджикский сомони (ЅМ)</option>
-</select>
-<button onclick="addGoal()">+ Добавить цель</button>
-<div id="goalsList"></div>
-</div>
+  <div class="card">
+    <h3>Мои финансовые цели</h3>
+    <p class="muted">Копи деньги на то, что действительно хочешь.</p>
+    <input id="goalName" type="text" placeholder="Название цели">
+    <input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Сколько нужно накопить">
+    <select id="goalCurrency">
+      <option value="RUB">Российский рубль (₽)</option>
+      <option value="USD">Доллар США ($)</option>
+      <option value="TJS">Таджикский сомони (ЅМ)</option>
+    </select>
+    <button onclick="Goals.add()">+ Добавить цель</button>
+    <div id="goalsList"></div>
+  </div>
 </section>
 
 <section id="history" class="page">
-<div class="card">
-<h3>История операций</h3>
-<div id="operations">Пока операций нет</div>
-</div>
+  <div class="card">
+    <h3>История операций</h3>
+    <div id="operations" class="muted"></div>
+  </div>
 </section>
 
 <section id="stats" class="page">
-<div class="card">
-<h3>Статистика по месяцам</h3>
-<p class="muted">Выбери месяц, чтобы посмотреть свои доходы и расходы.</p>
-<select id="monthSelect" onchange="renderMonthlyStats()"></select>
-<div id="monthlyStats"></div>
-</div>
+  <div class="card">
+    <h3>Статистика по месяцам</h3>
+    <p class="muted">Выбери месяц, чтобы посмотреть свои доходы и расходы.</p>
+    <select id="monthSelect" onchange="Stats.renderMonthly()"></select>
+    <div id="monthlyStats"></div>
+  </div>
 </section>
 
 <section id="settings" class="page">
-<div class="card">
-<h3>Настройки</h3>
-<h4>Оформление</h4>
-<input type="file" id="backgroundInput" accept="image/*" hidden onchange="changeBackground(event)">
-<button onclick="document.getElementById('backgroundInput').click()">Изменить фон</button>
-<button onclick="resetBackground()" style="background:#555">Вернуть стандартный фон</button>
-<h4>Данные</h4>
-<button onclick="exportData()">Экспорт данных</button>
-<button onclick="clearData()" style="background:#702d2d">Удалить все данные</button>
-</div>
+  <div class="card">
+    <h3>Настройки</h3>
+    <h4>Оформление</h4>
+    <input type="file" id="backgroundInput" accept="image/*" hidden onchange="Settings.changeBackground(event)">
+    <button onclick="document.getElementById('backgroundInput').click()">Изменить фон</button>
+    <button class="secondary" onclick="Settings.resetBackground()" style="margin-top:10px">Вернуть стандартный фон</button>
+    <h4>Данные</h4>
+    <button onclick="Settings.exportData()">📥 Экспорт данных</button>
+    <button class="secondary" onclick="document.getElementById('importFile').click()" style="margin-top:10px">📤 Импорт данных</button>
+    <input type="file" id="importFile" accept="application/json" hidden onchange="Settings.importData(event)">
+    <button class="danger" onclick="Settings.clearData()" style="margin-top:10px">Удалить все данные</button>
+  </div>
 </section>
 
 </div>
 
 <footer>
-<button onclick="showPage('home')">Главная</button>
-<button onclick="showPage('history')">История</button>
-<button onclick="showPage('stats')">Статистика</button>
-<button onclick="showPage('settings')">Настройки</button>
+  <button data-page="home" class="active" onclick="App.go('home',this)">Главная</button>
+  <button data-page="history" onclick="App.go('history',this)">История</button>
+  <button data-page="stats" onclick="App.go('stats',this)">Статистика</button>
+  <button data-page="settings" onclick="App.go('settings',this)">Настройки</button>
 </footer>
 
-<script>
-const CURRENCIES={
-RUB:{name:"Российский рубль",symbol:"₽"},
-USD:{name:"Доллар США",symbol:"$"},
-TJS:{name:"Таджикский сомони",symbol:"ЅМ"}
+<div id="toastBox"></div>
+
+<div id="modalOverlay" class="hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Подтверждение</h3>
+    <p id="modalText">Вы уверены?</p>
+    <div class="modal-actions">
+      <button class="cancel" onclick="UI.closeModal(false)">Отмена</button>
+      <button class="danger" onclick="UI.closeModal(true)">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+  <script>
+"use strict";
+
+const CURRENCIES = {
+  RUB:{ name:"Российский рубль", symbol:"₽" },
+  USD:{ name:"Доллар США", symbol:"$" },
+  TJS:{ name:"Таджикский сомони", symbol:"ЅМ" }
 };
 
-let data=JSON.parse(localStorage.getItem("financeData")||"[]");
-let goals=JSON.parse(localStorage.getItem("financeGoals")||"[]");
+const Storage = {
+  KEY_DATA: 'financeData',
+  KEY_GOALS: 'financeGoals',
+  KEY_BG: 'financeBackground',
+  KEY_TAB: 'financeActiveTab',
 
-data.forEach(item=>{
-if(!item.currency||!CURRENCIES[item.currency])item.currency="RUB";
-});
+  safeParse(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      if(!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    }catch(e){
+      console.warn('Storage parse error:', key, e);
+      return fallback;
+    }
+  },
 
-function money(amount,currency){
-const symbol=CURRENCIES[currency]?.symbol||"₽";
-return Number(amount).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" "+symbol;
-}
+  set(key, value){
+    try{
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    }catch(e){
+      console.error('Storage set error:', key, e);
+      UI.toast('Ошибка сохранения данных', 'error');
+      return false;
+    }
+  },
 
-function localMonth(date=new Date()){
-return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
-}
+  getString(key, fallback){
+    try{ return localStorage.getItem(key) ?? fallback; }
+    catch(e){ return fallback; }
+  },
 
-function getOperationMonth(item){
-if(item.month && /^\d{4}-\d{2}$/.test(item.month))return item.month;
+  setString(key, value){
+    try{ localStorage.setItem(key, value); }
+    catch(e){ console.error(e); }
+  },
 
-if(item.dateISO){
-const d=new Date(item.dateISO);
-if(!isNaN(d))return localMonth(d);
-}
-
-if(item.date){
-const match=item.date.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-if(match)return match[3]+"-"+match[2].padStart(2,"0");
-}
-
-return localMonth();
-}
-
-function monthName(key){
-const [year,month]=key.split("-").map(Number);
-return new Date(year,month-1,1).toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
-}
-
-function save(){
-localStorage.setItem("financeData",JSON.stringify(data));
-localStorage.setItem("financeGoals",JSON.stringify(goals));
-update();
-}
-
-// ФОН
-
-function applyBackground(image){
-document.body.style.backgroundImage=`linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("${image}")`;
-document.body.style.backgroundPosition="center";
-document.body.style.backgroundSize="cover";
-document.body.style.backgroundAttachment="fixed";
-}
-
-function changeBackground(event){
-const file=event.target.files[0];
-if(!file)return;
-if(!file.type.startsWith("image/")){alert("Выберите изображение");return;}
-const reader=new FileReader();
-reader.onload=function(){
-try{
-localStorage.setItem("financeBackground",reader.result);
-applyBackground(reader.result);
-alert("Фон успешно изменён!");
-}catch(error){alert("Изображение слишком большое. Выберите фотографию меньшего размера.");}
+  remove(key){
+    try{ localStorage.removeItem(key); }
+    catch(e){ console.error(e); }
+  }
 };
-reader.readAsDataURL(file);
-event.target.value="";
-}
 
-function resetBackground(){
-localStorage.removeItem("financeBackground");
-document.body.style.backgroundImage='linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("background.jpg")';
-alert("Стандартный фон восстановлен");
-}
+const State = {
+  operations: Storage.safeParse(Storage.KEY_DATA, []),
+  goals: Storage.safeParse(Storage.KEY_GOALS, []),
+  editingId: null,
 
-const savedBackground=localStorage.getItem("financeBackground");
-if(savedBackground)applyBackground(savedBackground);
+  save(){
+    Storage.set(Storage.KEY_DATA, this.operations);
+    Storage.set(Storage.KEY_GOALS, this.goals);
+  },
 
-// ОПЕРАЦИИ
+  migrate(){
+    this.operations.forEach(item => {
+      if(!item.currency || !CURRENCIES[item.currency]) item.currency = 'RUB';
+      if(!item.id) item.id = Date.now() + Math.random();
+    });
+  }
+};
 
-function addOperation(){
-const type=document.getElementById("type").value;
-const amount=Number(document.getElementById("amount").value);
-const description=document.getElementById("description").value.trim();
-const currency=document.getElementById("operationCurrency").value;
+const Utils = {
+  el(id){ return document.getElementById(id); },
 
-if(!Number.isFinite(amount)||amount<=0){alert("Введите правильную сумму");return;}
+  escapeHTML(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  },
 
-data.unshift({
-id:Date.now(),
-type,
-amount,
-currency,
-description:description||(type==="income"?"Доход":"Расход"),
-date:new Date().toLocaleDateString("ru-RU"),
-month:localMonth()
+  money(amount, currency){
+    const symbol = CURRENCIES[currency]?.symbol || '₽';
+    return Number(amount || 0).toLocaleString('ru-RU', {
+      minimumFractionDigits:0,
+      maximumFractionDigits:2
+    }) + ' ' + symbol;
+  },
+
+  localMonth(date = new Date()){
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+  },
+
+  getOperationMonth(item){
+    if(item.month && /^\d{4}-\d{2}$/.test(item.month)) return item.month;
+    if(item.dateISO){
+      const d = new Date(item.dateISO);
+      if(!isNaN(d)) return this.localMonth(d);
+    }
+    if(item.date){
+      const m = item.date.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if(m) return m[3] + '-' + m[2].padStart(2, '0');
+    }
+    return this.localMonth();
+  },
+
+  monthName(key){
+    const [year, month] = key.split('-').map(Number);
+    return new Date(year, month - 1, 1).toLocaleDateString('ru-RU', {
+      month:'long', year:'numeric'
+    });
+  },
+
+  isNum(v){ return typeof v === 'number' && Number.isFinite(v); },
+
+  isPos(v){ return this.isNum(v) && v > 0; },
+
+  todayStr(){
+    return new Date().toLocaleDateString('ru-RU');
+  },
+
+  calcTotals(list){
+    const totals = {};
+    Object.keys(CURRENCIES).forEach(c => totals[c] = { income:0, expense:0 });
+    list.forEach(item => {
+      const c = CURRENCIES[item.currency] ? item.currency : 'RUB';
+      const a = Number(item.amount) || 0;
+      if(item.type === 'income') totals[c].income += a;
+      else totals[c].expense += a;
+    });
+    return totals;
+  }
+};
+
+const UI = {
+  toast(msg, type = 'success'){
+    const box = Utils.el('toastBox');
+    if(!box) return;
+    const ico = { success:'✅', error:'⛔', warn:'⚠️' }[type] || 'ℹ️';
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = `<span class="t-ico">${ico}</span><span>${Utils.escapeHTML(msg)}</span>`;
+    box.appendChild(t);
+    setTimeout(() => {
+      t.classList.add('out');
+      setTimeout(() => t.remove(), 320);
+    }, 2800);
+  },
+
+  _modalResolve: null,
+
+  confirm(title, text){
+    return new Promise(resolve => {
+      Utils.el('modalTitle').textContent = title;
+      Utils.el('modalText').textContent = text;
+      Utils.el('modalOverlay').classList.remove('hidden');
+      this._modalResolve = resolve;
+    });
+  },
+
+  closeModal(result){
+    Utils.el('modalOverlay').classList.add('hidden');
+    const r = this._modalResolve;
+    this._modalResolve = null;
+    if(r) r(!!result);
+  }
+};
+
+    const Operations = {
+  add(){
+    const type = Utils.el('type').value;
+    const amountV = Utils.el('amount').value;
+    const description = Utils.el('description').value.trim();
+    const currency = Utils.el('operationCurrency').value;
+    const amount = Number(amountV);
+
+    if(!Utils.isPos(amount)){
+      UI.toast('Введите правильную сумму', 'error');
+      return;
+    }
+
+    State.operations.unshift({
+      id: Date.now() + Math.random(),
+      type, amount, currency,
+      description: description || (type === 'income' ? 'Доход' : 'Расход'),
+      date: Utils.todayStr(),
+      month: Utils.localMonth()
+    });
+
+    Utils.el('amount').value = '';
+    Utils.el('description').value = '';
+    State.save();
+    App.refreshAll();
+    UI.toast('Операция добавлена');
+  },
+
+  edit(id){
+    const op = State.operations.find(x => x.id === id);
+    if(!op) return;
+
+    const newAmountStr = prompt('Новая сумма:', op.amount);
+    if(newAmountStr === null) return;
+    const newAmount = Number(newAmountStr);
+    if(!Utils.isPos(newAmount)){ UI.toast('Неверная сумма', 'error'); return; }
+
+    const newDesc = prompt('Новое описание:', op.description);
+    if(newDesc === null) return;
+    if(newDesc.trim()) op.description = newDesc.trim();
+
+    op.amount = newAmount;
+    State.save();
+    App.refreshAll();
+    UI.toast('Операция обновлена');
+  },
+
+  async remove(id){
+    const ok = await UI.confirm('Удалить операцию?', 'Операция будет удалена безвозвратно.');
+    if(!ok) return;
+    State.operations = State.operations.filter(x => x.id !== id);
+    State.save();
+    App.refreshAll();
+    UI.toast('Операция удалена');
+  },
+
+  renderHistory(){
+    const box = Utils.el('operations');
+    if(!State.operations.length){
+      box.innerHTML = '<div class="empty">Пока операций нет</div>';
+      return;
+    }
+
+    box.innerHTML = State.operations.map(item => {
+      const c = CURRENCIES[item.currency] ? item.currency : 'RUB';
+      const sign = item.type === 'income' ? '+' : '−';
+      const cls = item.type === 'income' ? 'green' : 'red';
+      return `
+        <div class="operation">
+          <div>
+            <strong>${Utils.escapeHTML(item.description)}</strong>
+            <small style="display:block;color:#aaa">${Utils.escapeHTML(item.date || '')}</small>
+          </div>
+          <div class="operation-actions">
+            <span class="${cls}">${sign}${Utils.money(item.amount, c)}</span>
+            <button onclick="Operations.edit(${item.id})">✏️</button>
+            <button class="del" onclick="Operations.remove(${item.id})">×</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+};
+
+const Goals = {
+  add(){
+    const name = Utils.el('goalName').value.trim();
+    const targetV = Utils.el('goalTarget').value;
+    const currency = Utils.el('goalCurrency').value;
+    const target = Number(targetV);
+
+    if(!name){ UI.toast('Введите название цели', 'error'); return; }
+    if(!Utils.isPos(target)){ UI.toast('Введите правильную сумму цели', 'error'); return; }
+
+    State.goals.unshift({
+      id: Date.now() + Math.random(),
+      name, target, saved:0, currency
+    });
+
+    Utils.el('goalName').value = '';
+    Utils.el('goalTarget').value = '';
+    State.save();
+    this.render();
+    UI.toast('Цель добавлена');
+  },
+
+  deposit(id){
+    const goal = State.goals.find(x => x.id === id);
+    if(!goal) return;
+
+    const input = Utils.el('deposit-' + id);
+    const amount = Number(input.value);
+    if(!Utils.isPos(amount)){ UI.toast('Введите правильную сумму', 'error'); return; }
+
+    goal.saved = (Number(goal.saved) || 0) + amount;
+    input.value = '';
+    State.save();
+    this.render();
+    UI.toast('Деньги добавлены в копилку');
+  },
+
+  async remove(id){
+    const ok = await UI.confirm('Удалить цель?', 'Цель будет удалена безвозвратно.');
+    if(!ok) return;
+    State.goals = State.goals.filter(x => x.id !== id);
+    State.save();
+    this.render();
+    UI.toast('Цель удалена');
+  },
+
+  render(){
+    const list = Utils.el('goalsList');
+    list.innerHTML = '';
+
+    if(!State.goals.length){
+      list.innerHTML = '<div class="empty">Пока целей нет. Создай свою первую цель!</div>';
+      return;
+    }
+
+    State.goals.forEach(goal => {
+      const saved = Number(goal.saved) || 0;
+      const target = Number(goal.target) || 0;
+      const percent = target > 0 ? Math.min(100, saved / target * 100) : 0;
+      const remaining = saved >= target ? 'Цель достигнута! 🎉' : 'Осталось: ' + Utils.money(target - saved, goal.currency);
+
+      const card = document.createElement('div');
+      card.className = 'goal';
+      card.innerHTML = `
+        <h4>${Utils.escapeHTML(goal.name)}</h4>
+        <div class="stat-line">
+          <span>Накоплено</span>
+          <strong>${Utils.money(saved, goal.currency)}</strong>
+        </div>
+        <div class="progress-bg"><div class="progress-fill" style="width:${percent}%"></div></div>
+        <div class="stat-line">
+          <span>${Math.round(percent)}%</span>
+          <span>Цель: ${Utils.money(target, goal.currency)}</span>
+        </div>
+        <p class="muted">${remaining}</p>
+        <div class="goal-actions">
+          <input type="number" min="0.01" step="0.01" placeholder="Сколько добавить" id="deposit-${goal.id}">
+          <button onclick="Goals.deposit(${goal.id})">В копилку</button>
+        </div>
+        <button class="delete-goal" onclick="Goals.remove(${goal.id})">Удалить цель</button>`;
+      list.appendChild(card);
+    });
+  }
+};
+
+const Stats = {
+  renderBalance(){
+    const totals = Utils.calcTotals(State.operations);
+    const box = Utils.el('balanceList');
+    box.innerHTML = Object.keys(CURRENCIES).map(c => {
+      const amount = totals[c].income - totals[c].expense;
+      const cls = amount >= 0 ? 'green' : 'red';
+      return `
+        <div class="currency-row">
+          <span>${CURRENCIES[c].name}</span>
+          <strong class="${cls}">${Utils.money(amount, c)}</strong>
+        </div>`;
+    }).join('');
+  },
+
+  renderMonthly(){
+    const select = Utils.el('monthSelect');
+    const selected = select.value || Utils.localMonth();
+    const filtered = State.operations.filter(item => Utils.getOperationMonth(item) === selected);
+    const totals = Utils.calcTotals(filtered);
+    const container = Utils.el('monthlyStats');
+    container.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.className = 'month-title';
+    heading.textContent = Utils.monthName(selected);
+    container.appendChild(heading);
+
+    const count = document.createElement('div');
+    count.className = 'month-summary';
+    count.textContent = 'Количество операций: ' + filtered.length;
+    container.appendChild(count);
+
+    Object.keys(CURRENCIES).forEach(c => {
+      const t = totals[c];
+      const section = document.createElement('div');
+      section.className = 'month-summary';
+      section.innerHTML = `
+        <h4>${CURRENCIES[c].name}</h4>
+        <div class="stat-line green">Доходы: ${Utils.money(t.income, c)}</div>
+        <div class="stat-line red">Расходы: ${Utils.money(t.expense, c)}</div>
+        <div class="stat-line" style="font-weight:bold">Баланс: ${Utils.money(t.income - t.expense, c)}</div>`;
+      container.appendChild(section);
+    });
+
+    if(!filtered.length){
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'За этот месяц операций пока нет.';
+      container.appendChild(empty);
+    }
+  },
+
+  updateMonthOptions(){
+    const select = Utils.el('monthSelect');
+    const previous = select.value;
+    const months = new Set([Utils.localMonth()]);
+    State.operations.forEach(item => months.add(Utils.getOperationMonth(item)));
+
+    const sorted = [...months].sort((a, b) => b.localeCompare(a));
+    select.innerHTML = sorted.map(m => `<option value="${m}">${Utils.monthName(m)}</option>`).join('');
+    select.value = months.has(previous) ? previous : Utils.localMonth();
+    this.renderMonthly();
+  }
+};
+
+    const Settings = {
+  applyBackground(image){
+    document.body.style.backgroundImage = `linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("${image}")`;
+    document.body.style.backgroundPosition = 'center';
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundAttachment = 'fixed';
+  },
+
+  compressImage(file, maxWidth = 1200, quality = 0.75){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  },
+
+  async changeBackground(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){
+      UI.toast('Выберите изображение', 'error');
+      event.target.value = '';
+      return;
+    }
+
+    try{
+      const dataUrl = await this.compressImage(file);
+      try{
+        localStorage.setItem(Storage.KEY_BG, dataUrl);
+        this.applyBackground(dataUrl);
+        UI.toast('Фон успешно изменён');
+      }catch(e){
+        UI.toast('Изображение слишком большое', 'error');
+      }
+    }catch(e){
+      UI.toast('Ошибка загрузки изображения', 'error');
+    }
+    event.target.value = '';
+  },
+
+  resetBackground(){
+    Storage.remove(Storage.KEY_BG);
+    document.body.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("background.jpg")';
+    UI.toast('Стандартный фон восстановлен');
+  },
+
+  exportData(){
+    const backup = { operations: State.operations, goals: State.goals };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'finance-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    UI.toast('Резервная копия скачана');
+  },
+
+  importData(event){
+    const file = event.target.files && event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const data = JSON.parse(reader.result);
+        if(!data || typeof data !== 'object') throw new Error('bad format');
+
+        UI.confirm('Импортировать данные?', 'Текущие данные будут заменены содержимым файла.')
+          .then(ok => {
+            if(!ok) return;
+            State.operations = Array.isArray(data.operations) ? data.operations : [];
+            State.goals = Array.isArray(data.goals) ? data.goals : [];
+            State.migrate();
+            State.save();
+            App.refreshAll();
+            UI.toast('Данные импортированы');
+          });
+      }catch(e){
+        console.error(e);
+        UI.toast('Ошибка чтения файла', 'error');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  },
+
+  async clearData(){
+    const ok = await UI.confirm(
+      'Удалить все данные?',
+      'Все операции и цели будут удалены безвозвратно.'
+    );
+    if(!ok) return;
+    State.operations = [];
+    State.goals = [];
+    State.save();
+    App.refreshAll();
+    UI.toast('Все данные удалены');
+  }
+};
+
+const App = {
+  currentPage: 'home',
+
+  go(page, btn){
+    this.currentPage = page;
+    Storage.setString(Storage.KEY_TAB, page);
+
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const section = Utils.el(page);
+    if(section) section.classList.add('active');
+
+    document.querySelectorAll('.tabs button, footer button').forEach(b => {
+      if(b.dataset.page === page) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+
+    this.renderPage(page);
+  },
+
+  renderPage(page){
+    if(page === 'home'){
+      Stats.renderBalance();
+      Goals.render();
+    }
+    if(page === 'history') Operations.renderHistory();
+    if(page === 'stats')   Stats.updateMonthOptions();
+  },
+
+  refreshAll(){
+    Stats.renderBalance();
+    Operations.renderHistory();
+    Goals.render();
+    Stats.updateMonthOptions();
+  },
+
+  init(){
+    State.migrate();
+    const savedBg = Storage.getString(Storage.KEY_BG, null);
+    if(savedBg) Settings.applyBackground(savedBg);
+    const savedTab = Storage.getString(Storage.KEY_TAB, 'home');
+    this.go(savedTab);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
 });
 
-document.getElementById("amount").value="";
-document.getElementById("description").value="";
-save();
-alert("Операция добавлена");
-}
-
-function deleteOperation(id){
-if(!confirm("Удалить эту операцию?"))return;
-data=data.filter(item=>item.id!==id);
-save();
-}
-
-// ЦЕЛИ
-
-function addGoal(){
-const name=document.getElementById("goalName").value.trim();
-const target=Number(document.getElementById("goalTarget").value);
-const currency=document.getElementById("goalCurrency").value;
-
-if(!name){alert("Введите название цели");return;}
-if(!Number.isFinite(target)||target<=0){alert("Введите правильную сумму цели");return;}
-
-goals.unshift({id:Date.now(),name,target,saved:0,currency});
-document.getElementById("goalName").value="";
-document.getElementById("goalTarget").value="";
-save();
-alert("Цель добавлена!");
-}
-
-function depositGoal(id){
-const goal=goals.find(item=>item.id===id);
-if(!goal)return;
-const input=document.getElementById("deposit-"+id);
-const amount=Number(input.value);
-if(!Number.isFinite(amount)||amount<=0){alert("Введите правильную сумму");return;}
-goal.saved=(Number(goal.saved)||0)+amount;
-input.value="";
-save();
-alert("Деньги добавлены в копилку!");
-}
-
-function deleteGoal(id){
-if(!confirm("Удалить эту цель?"))return;
-goals=goals.filter(item=>item.id!==id);
-save();
-}
-
-function renderGoals(){
-const list=document.getElementById("goalsList");
-list.innerHTML="";
-
-if(goals.length===0){
-list.innerHTML='<div class="empty">Пока целей нет. Создай свою первую цель!</div>';
-return;
-}
-
-goals.forEach(goal=>{
-const card=document.createElement("div");
-card.className="goal";
-
-const title=document.createElement("h4");
-title.textContent=goal.name;
-
-const saved=Number(goal.saved)||0;
-const target=Number(goal.target)||0;
-const percent=target>0?Math.min(100,saved/target*100):0;
-
-const info=document.createElement("div");
-info.className="stat-line";
-info.innerHTML="<span>Накоплено</span>";
-
-const value=document.createElement("strong");
-value.textContent=money(saved,goal.currency);
-info.appendChild(value);
-
-const bar=document.createElement("div");
-bar.className="progress-bg";
-const fill=document.createElement("div");
-fill.className="progress-fill";
-fill.style.width=percent+"%";
-bar.appendChild(fill);
-
-const details=document.createElement("div");
-details.className="stat-line";
-
-const percentText=document.createElement("span");
-percentText.textContent=Math.round(percent)+"%";
-
-const targetText=document.createElement("span");
-targetText.textContent="Цель: "+money(target,goal.currency);
-details.append(percentText,targetText);
-
-const remaining=document.createElement("p");
-remaining.className="muted";
-remaining.textContent=saved>=target?"Цель достигнута!":"Осталось: "+money(target-saved,goal.currency);
-
-const actions=document.createElement("div");
-actions.className="goal-actions";
-
-const input=document.createElement("input");
-input.type="number";
-input.min="0.01";
-input.step="0.01";
-input.placeholder="Сколько добавить";
-input.id="deposit-"+goal.id;
-
-const button=document.createElement("button");
-button.textContent="В копилку";
-button.onclick=()=>depositGoal(goal.id);
-actions.append(input,button);
-
-const del=document.createElement("button");
-del.className="delete-goal";
-del.textContent="Удалить цель";
-del.onclick=()=>deleteGoal(goal.id);
-
-card.append(title,info,bar,details,remaining,actions,del);
-list.appendChild(card);
-});
-}
-
-// СТАТИСТИКА ПО МЕСЯЦАМ
-
-function renderMonthlyStats(){
-const select=document.getElementById("monthSelect");
-const selected=select.value||localMonth();
-const filtered=data.filter(item=>getOperationMonth(item)===selected);
-
-const totals={};
-Object.keys(CURRENCIES).forEach(currency=>{
-totals[currency]={income:0,expense:0};
-});
-
-filtered.forEach(item=>{
-const currency=CURRENCIES[item.currency]?item.currency:"RUB";
-const amount=Number(item.amount)||0;
-if(item.type==="income")totals[currency].income+=amount;
-else totals[currency].expense+=amount;
-});
-
-const container=document.getElementById("monthlyStats");
-container.innerHTML="";
-
-const heading=document.createElement("h3");
-heading.className="month-title";
-heading.textContent=monthName(selected);
-container.appendChild(heading);
-
-const count=document.createElement("div");
-count.className="month-summary";
-count.textContent="Количество операций: "+filtered.length;
-container.appendChild(count);
-
-Object.keys(CURRENCIES).forEach(currency=>{
-const total=totals[currency];
-const section=document.createElement("div");
-section.className="month-summary";
-
-const name=document.createElement("h4");
-name.textContent=CURRENCIES[currency].name;
-
-const income=document.createElement("div");
-income.className="stat-line green";
-income.textContent="Доходы: "+money(total.income,currency);
-
-const expense=document.createElement("div");
-expense.className="stat-line red";
-expense.textContent="Расходы: "+money(total.expense,currency);
-
-const balance=document.createElement("div");
-balance.className="stat-line";
-balance.textContent="Баланс: "+money(total.income-total.expense,currency);
-balance.style.fontWeight="bold";
-
-section.append(name,income,expense,balance);
-container.appendChild(section);
-});
-
-if(filtered.length===0){
-const empty=document.createElement("p");
-empty.className="empty";
-empty.textContent="За этот месяц операций пока нет.";
-container.appendChild(empty);
-}
-}
-
-function updateMonthOptions(){
-const select=document.getElementById("monthSelect");
-const previous=select.value;
-const months=new Set([localMonth()]);
-
-data.forEach(item=>months.add(getOperationMonth(item)));
-
-const sorted=[...months].sort((a,b)=>b.localeCompare(a));
-select.innerHTML="";
-
-sorted.forEach(month=>{
-const option=document.createElement("option");
-option.value=month;
-option.textContent=monthName(month);
-select.appendChild(option);
-});
-
-select.value=months.has(previous)?previous:localMonth();
-renderMonthlyStats();
-}
-
-// ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
-
-function update(){
-const totals={};
-Object.keys(CURRENCIES).forEach(currency=>{
-totals[currency]={income:0,expense:0};
-});
-
-data.forEach(item=>{
-const currency=CURRENCIES[item.currency]?item.currency:"RUB";
-if(item.type==="income")totals[currency].income+=Number(item.amount)||0;
-else totals[currency].expense+=Number(item.amount)||0;
-});
-
-const balanceList=document.getElementById("balanceList");
-balanceList.innerHTML="";
-
-Object.keys(CURRENCIES).forEach(currency=>{
-const total=totals[currency];
-const row=document.createElement("div");
-row.className="currency-row";
-
-const name=document.createElement("span");
-name.textContent=CURRENCIES[currency].name;
-
-const balance=document.createElement("strong");
-const amount=total.income-total.expense;
-balance.textContent=money(amount,currency);
-balance.className=amount>=0?"green":"red";
-
-row.append(name,balance);
-balanceList.appendChild(row);
-});
-
-const list=document.getElementById("operations");
-
-if(data.length===0){
-list.textContent="Пока операций нет";
-}else{
-list.innerHTML="";
-data.forEach(item=>{
-const currency=CURRENCIES[item.currency]?item.currency:"RUB";
-const div=document.createElement("div");
-div.className="operation";
-
-const info=document.createElement("div");
-const name=document.createElement("strong");
-name.textContent=item.description;
-
-const date=document.createElement("small");
-date.textContent=item.date||"";
-date.style.display="block";
-date.style.color="#aaa";
-info.append(name,date);
-
-const right=document.createElement("div");
-const value=document.createElement("span");
-value.className=item.type==="income"?"green":"red";
-value.textContent=(item.type==="income"?"+":"-")+money(item.amount,currency);
-
-const del=document.createElement("button");
-del.textContent="×";
-del.onclick=()=>deleteOperation(item.id);
-
-right.append(value,del);
-div.append(info,right);
-list.append(div);
-});
-}
-
-renderGoals();
-updateMonthOptions();
-}
-
-// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
-
-function showPage(id,button){
-document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-
-document.querySelectorAll(".tabs button").forEach(btn=>btn.classList.remove("active"));
-
-if(button){
-button.classList.add("active");
-}else{
-const names={home:"Главная",history:"История",stats:"Статистика",settings:"Настройки"};
-document.querySelectorAll(".tabs button").forEach(btn=>{
-if(btn.textContent.trim()===names[id])btn.classList.add("active");
-});
-}
-}
-
-// ЭКСПОРТ
-
-function exportData(){
-const backup={operations:data,goals:goals};
-const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="finance-backup.json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-// УДАЛЕНИЕ
-
-function clearData(){
-if(!confirm("Удалить все операции и цели без возможности восстановления?"))return;
-data=[];
-goals=[];
-save();
-}
-
-update();
+window.App = App;
+window.Operations = Operations;
+window.Goals = Goals;
+window.Stats = Stats;
+window.Settings = Settings;
+window.UI = UI;
 </script>
 </body>
 </html>
+<!-- КОНЕЦ ФАЙЛА -->
